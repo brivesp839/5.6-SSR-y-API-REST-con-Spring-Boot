@@ -1,10 +1,14 @@
 package com.iescelia.tiendaonline.entity;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -32,4 +36,8 @@ public class Brand {
     @Size(max = 100, message = "El país no puede superar los 100 caracteres")
     @Column(nullable = false, length = 100)
     private String country;
+
+    //Relación con Product
+    @OneToMany(mappedBy = "brand")
+    private Set<Product> products = new HashSet<>();
 }
