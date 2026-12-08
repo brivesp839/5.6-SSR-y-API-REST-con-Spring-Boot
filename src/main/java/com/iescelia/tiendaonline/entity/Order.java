@@ -21,6 +21,12 @@ import java.time.Instant;
 
 import com.iescelia.tiendaonline.enums.OrderStatus;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "orders")
 @Getter
@@ -40,7 +46,7 @@ public class Order {
     @Column(nullable = false, length = 20)
     private OrderStatus status = OrderStatus.PENDING;
 
-    //Relación N:1 con AppUser
+    // Relación N:1 con AppUser
     @NotNull(message = "El usuario del pedido es obligatorio")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
@@ -67,5 +73,27 @@ public class Order {
     @Override
     public int hashCode() {
         return Order.class.hashCode();
+    }
+
+    // Relación 1:N con OrderItem
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<OrderItem> items = new HashSet<>();
+
+    public void addItem(OrderItem item) {
+        this.items.add(item);
+        item.setOrder(this);
+    }
+
+    public void removeItem(OrderItem item) {
+        this.items.remove(item);
+        item.setOrder(null);
+    }
+
+    public BigDecimal getTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderItem item : items) {
+            total = total.add(item.getSubtotal());
+        }
+        return total;
     }
 }
