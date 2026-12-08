@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -41,7 +42,9 @@ public class AppUser {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    /** Hash BCrypt de la contraseña. Nunca se almacena la contraseña en texto plano. */
+    /**
+     * Hash BCrypt de la contraseña. Nunca se almacena la contraseña en texto plano.
+     */
     @NotBlank(message = "La contraseña es obligatoria")
     @Column(nullable = false, length = 100)
     private String password;
@@ -49,13 +52,9 @@ public class AppUser {
     @Column(nullable = false)
     private boolean enabled = true;
 
-    //Relación N:N con Role
+    // Relación N:N con Role
     @ManyToMany
-    @JoinTable(
-            name = "user_roles",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
+    @JoinTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles = new HashSet<>();
 
     public void addRole(Role role) {
@@ -67,6 +66,10 @@ public class AppUser {
         this.roles.remove(role);
         role.getUsers().remove(this);
     }
+
+    // 1:N con Order
+    @OneToMany(mappedBy = "user")
+    private Set<Order> orders = new HashSet<>();
 
     @Override
     public boolean equals(Object o) {
