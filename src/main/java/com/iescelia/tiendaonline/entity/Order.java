@@ -17,7 +17,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.iescelia.tiendaonline.enums.OrderStatus;
 
@@ -33,7 +33,7 @@ public class Order {
     private Long id;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @NotNull(message = "El estado del pedido es obligatorio")
     @Enumerated(EnumType.STRING)
@@ -49,7 +49,7 @@ public class Order {
     @PrePersist
     void onCreate() {
         if (this.createdAt == null) {
-            this.createdAt = LocalDateTime.now();
+            this.createdAt = Instant.now();
         }
     }
 
