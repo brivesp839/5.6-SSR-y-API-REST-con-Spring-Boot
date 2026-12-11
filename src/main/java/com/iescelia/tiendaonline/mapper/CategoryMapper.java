@@ -8,7 +8,9 @@ package com.iescelia.tiendaonline.mapper;
 import com.iescelia.tiendaonline.dto.CategoryForm;
 import com.iescelia.tiendaonline.dto.CategoryResponse;
 import com.iescelia.tiendaonline.entity.Category;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CategoryMapper {
 
     public CategoryResponse toResponse(Category category) {
