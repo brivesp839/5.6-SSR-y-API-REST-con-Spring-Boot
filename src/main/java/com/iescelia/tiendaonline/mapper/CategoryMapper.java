@@ -4,7 +4,9 @@
     Traductor entre entidad y DTO: convierte Category en CategoryResponse 
     y aplica un CategoryForm sobre una Category.
 */
-package com.iescelia.tiendaonline.dto;
+package com.iescelia.tiendaonline.mapper;
+import com.iescelia.tiendaonline.dto.CategoryForm;
+import com.iescelia.tiendaonline.dto.CategoryResponse;
 import com.iescelia.tiendaonline.entity.Category;
 
 public class CategoryMapper {
@@ -27,5 +29,4 @@ public class CategoryMapper {
         category.setName(form.getName());
         category.setDescription(form.getDescription());
     }
-
 }
