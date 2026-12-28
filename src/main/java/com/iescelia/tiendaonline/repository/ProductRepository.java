@@ -46,4 +46,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     boolean existsByCategoryId(Long categoryId);
 
     boolean existsByBrandId(Long brandId);
+
+    //Método para relación N:N con Tag
+    boolean existsByTagsId(Long tagId);
 }
