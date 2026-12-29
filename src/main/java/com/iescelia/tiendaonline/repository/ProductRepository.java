@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
 
 /*Page y Pageable sirven para no cargar todas las filas de producto, 
         sino que las divide en bloques más pequeños 
@@ -49,4 +50,8 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     //Método para relación N:N con Tag
     boolean existsByTagsId(Long tagId);
+
+    //Carga los datos con las etiquetas 
+    @EntityGraph(attributePaths = {"category", "brand", "tags"})
+    Optional<Product> findWithDetailsById(Long id);
 }
