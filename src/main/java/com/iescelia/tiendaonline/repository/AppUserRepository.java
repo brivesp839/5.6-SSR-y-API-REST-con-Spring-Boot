@@ -1,5 +1,6 @@
 package com.iescelia.tiendaonline.repository;
 import com.iescelia.tiendaonline.entity.AppUser;
+import com.iescelia.tiendaonline.enums.RoleName;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,4 +17,7 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
     boolean existsByUsernameIgnoreCase(String username);
 
     boolean existsByEmailIgnoreCase(String email);
+    
+    //Importa RoleName. Cuenta los usuarios activos que tienen un rol, y nos dirá cuántos administradores quedan.
+    long countByRolesNameAndEnabledTrue(RoleName name);
 }
