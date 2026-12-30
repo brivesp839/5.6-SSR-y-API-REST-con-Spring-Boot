@@ -102,6 +102,7 @@
     		<artifactId>testcontainers-mysql</artifactId>
     		<scope>test</scope>
 		</dependency>
+		
 
 	</dependencies>
 
