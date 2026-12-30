@@ -5,6 +5,7 @@
     y aplica un CategoryForm sobre una Category.
 */
 package com.iescelia.tiendaonline.mapper;
+
 import com.iescelia.tiendaonline.dto.CategoryForm;
 import com.iescelia.tiendaonline.dto.CategoryResponse;
 import com.iescelia.tiendaonline.entity.Category;
@@ -17,8 +18,7 @@ public class CategoryMapper {
         return new CategoryResponse(
                 category.getId(),
                 category.getName(),
-                category.getDescription()
-        );
+                category.getDescription());
     }
 
     public Category toEntity(CategoryForm form) {
@@ -30,5 +30,14 @@ public class CategoryMapper {
     public void updateEntity(Category category, CategoryForm form) {
         category.setName(form.getName());
         category.setDescription(form.getDescription());
+    }
+
+    //Rellena el formulario con los datos actuales
+    public CategoryForm toForm(CategoryResponse category) {
+        CategoryForm form = new CategoryForm();
+        form.setId(category.id());
+        form.setName(category.name());
+        form.setDescription(category.description());
+        return form;
     }
 }
