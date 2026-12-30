@@ -17,8 +17,7 @@ public class BrandMapper {
         return new BrandResponse(
                 brand.getId(),
                 brand.getName(),
-                brand.getCountry()
-        );
+                brand.getCountry());
     }
 
     public Brand toEntity(BrandForm form) {
@@ -30,5 +29,14 @@ public class BrandMapper {
     public void updateEntity(Brand brand, BrandForm form) {
         brand.setName(form.getName());
         brand.setCountry(form.getCountry());
+    }
+
+    //Rellena el formulario con los datos actuales
+    public BrandForm toForm(BrandResponse brand) {
+        BrandForm form = new BrandForm();
+        form.setId(brand.id());
+        form.setName(brand.name());
+        form.setCountry(brand.country());
+        return form;
     }
 }

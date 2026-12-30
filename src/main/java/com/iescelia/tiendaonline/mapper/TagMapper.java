@@ -26,4 +26,12 @@ public class TagMapper {
     public void updateEntity(Tag tag, TagForm form) {
         tag.setName(form.getName());
     }
+
+    //Rellena el formulario con los datos actuales
+    public TagForm toForm(TagResponse tag) {
+        TagForm form = new TagForm();
+        form.setId(tag.id());
+        form.setName(tag.name());
+        return form;
+    }
 }
